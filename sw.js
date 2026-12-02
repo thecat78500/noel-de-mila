@@ -5,7 +5,7 @@
  * - Support Web Push VAPID (push + notificationclick) & App Badging API (setAppBadge)
  */
 
-const CACHE_NAME = 'kidilist-mila-pwa-v4';
+const CACHE_NAME = 'kidilist-mila-pwa-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',
