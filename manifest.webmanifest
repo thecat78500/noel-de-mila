@@ -1,0 +1,84 @@
+{
+  "id": "./",
+  "name": "Noël de Mila — Kidilist × Pôle Nord",
+  "short_name": "Noël de Mila",
+  "description": "Plateforme magique mobile-first pour préparer et envoyer la liste de Noël Kidilist de Mila au Père Noël.",
+  "lang": "fr-FR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#F2F4FA",
+  "background_color": "#000000",
+  "categories": [
+    "lifestyle",
+    "kids",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ma Liste Kidilist",
+      "short_name": "Liste",
+      "url": "./index.html#liste",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Lettre au Père Noël",
+      "short_name": "Lettre",
+      "url": "./index.html#lettre",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Suivi Pôle Nord",
+      "short_name": "Suivi",
+      "url": "./index.html#suivi",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
