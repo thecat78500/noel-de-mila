@@ -1547,6 +1547,21 @@
               </button>
             </div>
 
+            <!-- Reset Test Dispatch for Big Day -->
+            <div class="surface-card rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold">🔄 Réinitialiser l’envoi (test / Jour J)</div>
+                <span id="parentDispatchStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full surface-subtle">Prêt</span>
+              </div>
+              <p class="text-xs leading-relaxed" style="color: var(--ui-fg-muted);">
+                Efface le certificat déjà envoyé et remet la page <strong>Suivi</strong> à zéro pour refaire un test ou préparer le vrai envoi avec Mila (sa liste Kidilist et sa lettre restent intactes).
+              </p>
+              <button id="resetDispatchBtn" type="button" class="touch-target w-full rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-2" style="background: rgba(217,54,68,0.12); color: var(--ui-santa); border: 1px solid rgba(217,54,68,0.28);">
+                <span>🔄</span>
+                <span>Effacer le test &amp; réinitialiser l’envoi</span>
+              </button>
+            </div>
+
             <!-- Theme Auto / Clair / Sombre OLED -->
             <div class="surface-card rounded-2xl p-4 space-y-2.5">
               <div class="text-xs font-bold">Thème de l’application</div>
@@ -2268,6 +2283,11 @@
         document.getElementById('heroTitle').textContent = `${listTitle} 🎄`;
         document.getElementById('drawerGiftCount').textContent = String(state.gifts.length);
         document.getElementById('suiviNavDot').classList.toggle('hidden', !state.lastSent);
+        const dispatchBadge = document.getElementById('parentDispatchStatusBadge');
+        if (dispatchBadge) {
+          dispatchBadge.textContent = state.lastSent ? `Envoyé (${state.lastSent.ref})` : 'Pas encore envoyé';
+          dispatchBadge.style.color = state.lastSent ? 'var(--ui-pine)' : 'var(--ui-fg-muted)';
+        }
 
         const letterEl = document.getElementById('letterInput');
         if (letterEl.value !== state.letter) letterEl.value = state.letter;
@@ -3395,6 +3415,17 @@
         saveState();
         renderAll();
         showToast('Réglages enregistrés !');
+      });
+
+      document.getElementById('resetDispatchBtn').addEventListener('click', () => {
+        clearAnimTimers();
+        isSendingNow = false;
+        state.lastSent = null;
+        saveState();
+        renderAll();
+        syncSuiviView();
+        closeParentSheet();
+        showToast('Envoi réinitialisé ! Prêt pour un nouvel essai ou le jour J 🎄');
       });
 
       document.getElementById('enablePushBtn').addEventListener('click', subscribeWebPush);
